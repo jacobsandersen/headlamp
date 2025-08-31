@@ -286,6 +286,9 @@ spec:
 
           image: {{ .Values.pluginsManager.baseImage }}
           command: ["/bin/sh", "-c"]
+          securityContext:
+            runAsUser: 100
+            runAsGroup: 101
           args:
             - |
               echo "Installing headlamp-plugin globally..."
